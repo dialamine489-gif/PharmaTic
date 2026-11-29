@@ -1,7 +1,7 @@
 {
   "config": {
-    "date_nuit": "Semaine du 20 au 26 Juin 2026",
-    "date_dimanche": "Automatique"
+    "date_nuit": "Semaine du 28 au 04 décembre 2026",
+    "date_dimanche": "Dimanche 29 novembre 2026"
   },
   "pharmacies": [
     {
@@ -17,7 +17,7 @@
       "lng": -17.3040,
       "partenaire": false,
       "nuit": false,
-      "groupe": 1
+      "dimanche": false
     },
     {
       "id": 1,
@@ -32,7 +32,7 @@
       "lng": -17.3216,
       "partenaire": true,
       "nuit": false,
-      "groupe": 1
+      "dimanche": false
     },
     {
       "id": 18,
@@ -46,8 +46,8 @@
       "lat": 14.7800,
       "lng": -17.3300,
       "partenaire": false,
-      "nuit": false,
-      "groupe": 1
+      "nuit": true,
+      "dimanche": false
     },
     {
       "id": 3,
@@ -62,7 +62,7 @@
       "lng": -17.3100,
       "partenaire": false,
       "nuit": false,
-      "groupe": 1
+      "dimanche": false
     },
     {
       "id": 5,
@@ -77,7 +77,7 @@
       "lng": -17.3138,
       "partenaire": false,
       "nuit": false,
-      "groupe": 2
+      "dimanche": false
     },
     {
       "id": 19,
@@ -91,8 +91,8 @@
       "lat": 14.7726,
       "lng": -17.3257,
       "partenaire": false,
-      "nuit": true,
-      "groupe": 2
+      "nuit": false,
+      "dimanche": false
     },
     {
       "id": 22,
@@ -107,7 +107,7 @@
       "lng": -17.3350,
       "partenaire": false,
       "nuit": false,
-      "groupe": 2
+      "dimanche": false
     },
     {
       "id": 10,
@@ -122,7 +122,7 @@
       "lng": -17.3050,
       "partenaire": false,
       "nuit": false,
-      "groupe": 2
+      "dimanche": false
     },
     {
       "id": 9,
@@ -137,7 +137,7 @@
       "lng": -17.3100,
       "partenaire": false,
       "nuit": false,
-      "groupe": 3
+      "dimanche": true
     },
     {
       "id": 8,
@@ -152,7 +152,7 @@
       "lng": -17.3170,
       "partenaire": false,
       "nuit": false,
-      "groupe": 3
+      "dimanche": true
     },
     {
       "id": 14,
@@ -167,7 +167,7 @@
       "lng": -17.3150,
       "partenaire": false,
       "nuit": false,
-      "groupe": 3
+      "dimanche": true
     },
     {
       "id": 7,
@@ -182,7 +182,7 @@
       "lng": -17.3148,
       "partenaire": false,
       "nuit": false,
-      "groupe": 3
+      "dimanche": true
     },
     {
       "id": 15,
@@ -197,7 +197,7 @@
       "lng": -17.3260,
       "partenaire": false,
       "nuit": false,
-      "groupe": 0
+      "dimanche": false
     },
     {
       "id": 16,
@@ -212,7 +212,7 @@
       "lng": -17.3080,
       "partenaire": false,
       "nuit": false,
-      "groupe": 0
+      "dimanche": false
     },
     {
       "id": 17,
@@ -227,7 +227,8 @@
       "lng": -17.3088592,
       "partenaire": false,
       "nuit": false,
-      "groupe": 0
+      "dimanche": false
     }
   ]
 }
+
