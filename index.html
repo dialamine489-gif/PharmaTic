@@ -324,6 +324,21 @@
     function setTheme(t) { document.body.className = t + '-theme'; localStorage.setItem('pharma-theme', t); }
 
     window.onload = () => { setTheme(localStorage.getItem('pharma-theme') || 'dark'); loadData(); };
+    if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').then((reg) => {
+      reg.update();
+    });
+
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (refreshing) return;
+      refreshing = true;
+      window.location.reload();
+    });
+  });
+}
+
 </script>
 </body>
 </html>
