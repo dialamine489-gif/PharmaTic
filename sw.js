@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pharmatic-v1.61';
+const CACHE_NAME = 'pharmatic-v1.62';
 const ASSETS = [
   './',
   './index.html',
