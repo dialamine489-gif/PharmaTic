@@ -46,7 +46,7 @@
         #nuitCard { border-left: 6px solid var(--violet-nuit); background: rgba(168, 85, 247, 0.05); }
         #dimancheCard { border-left: 6px solid var(--accent); background: rgba(16, 185, 129, 0.05); }
 
-        .pharma-badge-container { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+        .pharma-badge-container { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
         .pharma-badge { background: var(--bg); padding: 12px; border-radius: var(--radius-md); font-size: 0.8rem; border: 1px solid var(--card-border); display: flex; align-items: center; gap: 8px; font-weight: 600; }
 
         .pharma-item { background: var(--card); border-radius: var(--radius-md); padding: 18px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; border-left: 5px solid transparent; }
@@ -168,6 +168,13 @@
         }
     }
 
+    function getMapsUrl(p) {
+        if (typeof p.lat === 'number' && typeof p.lng === 'number') {
+            return `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
+        }
+        return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((p.nom || '') + ' ' + (p.adresse || p.quartier || '') + ' Keur Massar')}`;
+    }
+
     async function loadData() {
         try {
             const res = await fetch('src/data/pharmacies.json?v=' + Date.now());
@@ -228,12 +235,13 @@
                 const item = document.createElement('div');
                 const borderClass = p.nuit ? 'nuit-border' : (p.dimanche ? 'dimanche-border' : '');
                 item.className = `pharma-item ${borderClass}`;
-                const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.nom + ' ' + p.quartier + ' Keur Massar')}`;
+                const mapsUrl = getMapsUrl(p);
+                const sousTitre = p.adresse ? `${p.adresse} • ${p.quartier}` : p.quartier;
 
                 item.innerHTML = `
                     <div>
                         <div style="font-weight:bold;">${p.nom}</div>
-                        <div style="font-size:0.75rem; opacity:0.6;">${p.quartier}</div>
+                        <div style="font-size:0.75rem; opacity:0.65;">${sousTitre}</div>
                     </div>
                     <div style="display:flex; gap:18px; align-items:center;">
                         <a href="tel:${p.telephone}"><i class="fas fa-phone-alt" style="color:var(--accent); font-size:1.1rem;"></i></a>
@@ -269,7 +277,7 @@
         pharmacies.forEach(p => {
             const ouvert = (h >= 22 || h < 8) ? Boolean(p.nuit) : (isSun ? Boolean(p.dimanche) : true);
             if (ouvert && p.whatsapp) {
-                const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.nom + ' ' + p.quartier + ' Keur Massar')}`;
+                const mapsUrl = getMapsUrl(p);
                 html += `
                 <div class="broadcast-item">
                     <span>${p.nom}</span>
