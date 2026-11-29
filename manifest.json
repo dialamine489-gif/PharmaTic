@@ -3,11 +3,10 @@
   "name": "PharmaTic - Keur Massar",
   "icons": [
     {
-    
       "src": "icon.jpeg",
       "type": "image/jpeg",
       "sizes": "512x512",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "icon.jpeg",
@@ -15,12 +14,11 @@
       "sizes": "192x192",
       "purpose": "any"
     }
-  
   ],
   "start_url": "./index.html",
-  "background_color": "#1d4ed8",
+  "background_color": "#0f172a",
   "display": "standalone",
   "scope": "./",
-  "theme_color": "#1d4ed8",
-  "description": "Trouvez vos médicaments à Keur Massar."
+  "theme_color": "#10b981",
+  "description": "Orientation vers les pharmacies et gardes à Keur Massar."
 }
