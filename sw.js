@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pharmatic-v1.62';
+const CACHE_NAME = 'pharmatic-v1.64';
 const ASSETS = [
   './',
   './index.html',
@@ -20,24 +20,25 @@ self.addEventListener('activate', (e) => {
       keys.map(key => {
         if (key !== CACHE_NAME) return caches.delete(key);
       })
-    ))
+    )).then(() => self.clients.claim())
   );
-  return self.clients.claim();
 });
 
 self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
+
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, { cache: 'no-store' })
       .then(response => {
-        const resClone = response.clone();
-        caches.open(CACHE_NAME).then(cache => {
-          cache.put(e.request, resClone);
-        });
+        if (response && response.status === 200) {
+          const resClone = response.clone();
+          caches.open(CACHE_NAME).then(cache => {
+            cache.put(e.request, resClone);
+          });
+        }
         return response;
       })
-      .catch(() => {
-        return caches.match(e.request);
-      })
+      .catch(() => caches.match(e.request))
   );
 });
 
