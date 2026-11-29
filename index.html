@@ -46,8 +46,21 @@
         #nuitCard { border-left: 6px solid var(--violet-nuit); background: rgba(168, 85, 247, 0.05); }
         #dimancheCard { border-left: 6px solid var(--accent); background: rgba(16, 185, 129, 0.05); }
 
+        .nuit-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 8px; }
+        .map-chip {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+            background: rgba(0, 242, 254, 0.12); color: var(--primary);
+            border: 1px solid rgba(0, 242, 254, 0.25); text-decoration: none;
+        }
+
         .pharma-badge-container { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-        .pharma-badge { background: var(--bg); padding: 12px; border-radius: var(--radius-md); font-size: 0.8rem; border: 1px solid var(--card-border); display: flex; align-items: center; gap: 8px; font-weight: 600; }
+        .pharma-badge {
+            background: var(--bg); padding: 10px 12px; border-radius: var(--radius-md);
+            font-size: 0.8rem; border: 1px solid var(--card-border);
+            display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 600;
+        }
+        .pharma-badge-label { display: flex; align-items: center; gap: 8px; line-height: 1.25; }
 
         .pharma-item { background: var(--card); border-radius: var(--radius-md); padding: 18px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; border-left: 5px solid transparent; }
         .nuit-border { border-left-color: var(--violet-nuit); }
@@ -90,7 +103,7 @@
         <div id="nuitCard" class="card" style="display:none;">
             <h3 style="margin:0; font-size: 0.8rem; color: var(--violet-nuit); text-transform: uppercase;"><i class="fas fa-moon"></i> Garde de nuit</h3>
             <div id="nuitDate" style="font-size: 0.75rem; opacity: 0.7; margin: 5px 0;"></div>
-            <div id="statusText" style="font-weight: bold; font-size: 1.1rem; color: var(--text);"></div>
+            <div id="nuitList"></div>
         </div>
 
         <div id="dimancheCard" class="card" style="display:none;">
@@ -190,10 +203,17 @@
         const nuit = pharmacies.filter(p => Boolean(p.nuit));
         if (nuit.length > 0) {
             document.getElementById('nuitCard').style.display = 'block';
-            document.getElementById('statusText').innerText = "📍 " + nuit.map(p => p.nom).join(", ");
             if (config && config.date_nuit) {
                 document.getElementById('nuitDate').innerText = config.date_nuit;
             }
+            document.getElementById('nuitList').innerHTML = nuit.map(p => `
+                <div class="nuit-row">
+                    <span style="font-weight: bold; font-size: 1.05rem; color: var(--text);">📍 ${p.nom}</span>
+                    <a class="map-chip" href="${getMapsUrl(p)}" target="_blank" title="Voir sur la carte">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </a>
+                </div>
+            `).join('');
         } else {
             document.getElementById('nuitCard').style.display = 'none';
         }
@@ -204,9 +224,17 @@
             if (config && config.date_dimanche) {
                 document.getElementById('dimancheDate').innerText = config.date_dimanche;
             }
-            document.getElementById('dimancheBadgeList').innerHTML = dim.map(p =>
-                `<div class="pharma-badge"><i class="fas fa-check-circle" style="color:var(--accent)"></i> ${p.nom}</div>`
-            ).join('');
+            document.getElementById('dimancheBadgeList').innerHTML = dim.map(p => `
+                <div class="pharma-badge">
+                    <span class="pharma-badge-label">
+                        <i class="fas fa-check-circle" style="color:var(--accent)"></i>
+                        <span>${p.nom}</span>
+                    </span>
+                    <a class="map-chip" href="${getMapsUrl(p)}" target="_blank" title="Voir sur la carte" style="width:28px;height:28px;border-radius:8px;">
+                        <i class="fas fa-map-marker-alt" style="font-size:0.8rem;"></i>
+                    </a>
+                </div>
+            `).join('');
         } else {
             document.getElementById('dimancheCard').style.display = 'none';
         }
