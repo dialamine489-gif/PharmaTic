@@ -3,11 +3,10 @@
 <head>
     <link rel="manifest" href="manifest.json">
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PharmaTic - Keur Massar</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-        /* --- CONFIGURATION MOBILE & DESKTOP --- */
         @media (min-width: 768px) {
             body { max-width: 450px; margin: 0 auto; border-left: 1px solid rgba(0,0,0,0.1); border-right: 1px solid rgba(0,0,0,0.1); position: relative; }
             .bottom-nav { width: 450px; left: 50% !important; transform: translateX(-50%); }
@@ -29,7 +28,7 @@
         body { font-family: 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; height: 100vh; display: flex; flex-direction: column; overflow: hidden; transition: 0.3s; }
 
         header { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; padding: 15px 10px 5px; }
-        .logo-img { width: 55px; height: 55px; border-radius: 15px; border: 2px solid var(--accent); }
+        .logo-img { width: 55px; height: 55px; border-radius: 15px; border: 2px solid var(--accent); object-fit: cover; }
         .theme-switcher { display: flex; justify-content: center; gap: 12px; width: 100%; margin-top: 15px; }
         .theme-circle { width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(0,0,0,0.1); cursor: pointer; }
         .circle-dark { background: #1e293b; } .circle-light { background: #ffffff; } .circle-rose { background: #fb7185; }
@@ -52,12 +51,13 @@
 
         .pharma-item { background: var(--card); border-radius: var(--radius-md); padding: 18px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; border-left: 5px solid transparent; }
         .nuit-border { border-left-color: var(--violet-nuit); }
+        .dimanche-border { border-left-color: var(--accent); }
 
         .section-header { font-size: 0.8rem; font-weight: 800; margin: 25px 5px 12px; text-transform: uppercase; color: var(--accent); letter-spacing: 1px; }
 
         .search-container { position: relative; width: 100%; }
         input[type="text"] { width: 100%; padding: 16px 45px 16px 16px; border-radius: var(--radius-md); border: 1px solid var(--card-border); background: var(--input-bg); color: var(--text); outline: none; }
-        .clear-btn { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text); opacity: 0.5; display: none; }
+        .clear-btn { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text); opacity: 0.5; display: none; cursor: pointer; }
 
         .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--nav); display: flex; justify-content: space-around; padding: 12px 0 30px; border-top: 1px solid var(--card-border); z-index: 1000; }
         .nav-item { display: flex; flex-direction: column; align-items: center; color: #94a3b8; font-size: 0.75rem; gap: 5px; cursor: pointer; }
@@ -65,22 +65,24 @@
 
         .broadcast-item { background: var(--bg); border-radius: var(--radius-md); padding: 15px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--card-border); }
         .btn-assistance { width: 100%; padding: 15px; background: var(--whatsapp); color: white; border: none; border-radius: 12px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 15px; text-decoration: none; }
+        .btn-install { width:100%; padding:15px; background:var(--accent); color:white; border:none; border-radius:12px; font-weight:bold; cursor:pointer; }
+        .legal-note { font-size: 0.78rem; opacity: 0.75; line-height: 1.45; }
     </style>
 </head>
 <body class="dark-theme">
 
 <header>
-    <img src="icon.jpeg" alt="Logo" class="logo-img">
+    <img src="icon.jpeg" alt="Logo PharmaTic" class="logo-img">
     <h1 style="margin: 8px 0 0; font-size: 1.7rem; font-weight: 900; background: linear-gradient(to right, var(--accent), #00f2fe); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">PHARMATIC</h1>
     <div class="theme-switcher">
-        <div class="theme-circle circle-dark" onclick="setTheme('dark')"></div>
-        <div class="theme-circle circle-light" onclick="setTheme('light')"></div>
-        <div class="theme-circle circle-rose" onclick="setTheme('rose')"></div>
+        <div class="theme-circle circle-dark" onclick="setTheme('dark')" title="Thème sombre"></div>
+        <div class="theme-circle circle-light" onclick="setTheme('light')" title="Thème clair"></div>
+        <div class="theme-circle circle-rose" onclick="setTheme('rose')" title="Thème rose"></div>
     </div>
 </header>
 
 <div class="news-ticker">
-    <div class="ticker-wrapper">✨ PharmaTic : Votre santé, notre priorité à Keur Massar ! ✨</div>
+    <div class="ticker-wrapper">✨ PharmaTic : Pilote d'orientation santé à Keur Massar • Aucune vente en ligne ✨</div>
 </div>
 
 <div class="content-area">
@@ -92,7 +94,8 @@
         </div>
 
         <div id="dimancheCard" class="card" style="display:none;">
-            <h3 style="margin:0; font-size: 0.8rem; color: var(--accent); text-transform: uppercase;"><i class="fas fa-sun"></i> Dimanche</h3>
+            <h3 style="margin:0; font-size: 0.8rem; color: var(--accent); text-transform: uppercase;"><i class="fas fa-sun"></i> Garde du dimanche</h3>
+            <div id="dimancheDate" style="font-size: 0.75rem; opacity: 0.7; margin: 5px 0;"></div>
             <div id="dimancheBadgeList" class="pharma-badge-container"></div>
         </div>
 
@@ -122,12 +125,17 @@
         <div class="section-header">Application</div>
         <div class="card" style="text-align:center;">
             <h3>Installer PharmaTic</h3>
-            <button style="width:100%; padding:15px; background:var(--accent); color:white; border:none; border-radius:12px; font-weight:bold;">INSTALLER</button>
+            <button id="installBtn" class="btn-install" onclick="installApp()">INSTALLER</button>
+            <p id="installHint" class="legal-note" style="margin-top:10px; display:none;">Sur iPhone/Safari : appuyez sur Partager puis « Sur l'écran d'accueil ».</p>
         </div>
-        <div class="section-header">Assistance</div>
+
+        <div class="section-header">Cadre & Assistance</div>
         <div class="card">
-            <p style="font-size:0.9rem; opacity:0.8;">Besoin d'aide ? Contactez notre support WhatsApp.</p>
-            <a href="https://wa.me/221776779440" class="btn-assistance">
+            <p class="legal-note">
+                <strong>Projet pilote (Keur Massar) :</strong> PharmaTic est un service numérique d'orientation vers les officines et gardes. L'application ne vend ni ne délivre de médicaments en ligne.
+            </p>
+            <p style="font-size:0.9rem; opacity:0.85; margin-top:10px;">Besoin d'aide ? Contactez notre support WhatsApp.</p>
+            <a href="https://wa.me/221776779440" class="btn-assistance" target="_blank">
                 <i class="fab fa-whatsapp"></i> CONTACTEZ-NOUS
             </a>
         </div>
@@ -143,42 +151,20 @@
 <script>
     let pharmacies = [];
     let config = {};
+    let deferredPrompt = null;
 
-    // CARTOGRAPHIE MANUELLE DES DIMANCHES POUR EVITER LES ERREURS DU DOCUMENT WORD
-    function getGroupeDimanche() {
-        const d = new Date();
-        if (d.getDay() !== 0) return 0;
-        
-        // Formatage de la clé de date au format international YYYY-MM-DD
-        const annee = d.getFullYear();
-        const mois = String(d.getMonth() + 1).padStart(2, '0');
-        const jour = String(d.getDate()).padStart(2, '0');
-        const dateCle = `${annee}-${mois}-${jour}`;
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+    });
 
-        // Calendrier de rotation strict basé sur ton document original
-        const planning = {
-            "2026-04-26": 1, // DIOMA...
-            "2026-05-03": 2, // BIRANE LY...
-            "2026-05-10": 3, // SANKOU FATY...
-            "2026-05-17": 1,
-            "2026-05-24": 2,
-            "2026-05-31": 3,
-            "2026-06-07": 1,
-            "2026-06-14": 3, // <--- Aujourd'hui : Groupe 3 (Sankou Faty, Adji Mohamed, S.M Moustapha, Logo)
-            "2026-06-21": 1,
-            "2026-06-28": 2,
-            "2026-07-05": 3
-        };
-
-        // Si la date existe dans notre planning, on renvoie son groupe, sinon on applique un modulo de sécurité adaptatif
-        if (planning[dateCle] !== undefined) {
-            return planning[dateCle];
+    async function installApp() {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            await deferredPrompt.userChoice;
+            deferredPrompt = null;
         } else {
-            const dateReference = new Date('2026-04-26T00:00:00');
-            const semainesEcoulees = Math.floor((d - dateReference) / (24 * 60 * 60 * 1000 * 7));
-            const cycleGroupes = [1, 2, 3];
-            const indexDuCycle = ((semainesEcoulees % 3) + 3) % 3;
-            return cycleGroupes[indexDuCycle];
+            document.getElementById('installHint').style.display = 'block';
         }
     }
 
@@ -186,34 +172,36 @@
         try {
             const res = await fetch('src/data/pharmacies.json?v=' + Date.now());
             const data = await res.json();
-            config = data.config; 
-            pharmacies = data.pharmacies;
+            config = data.config || {};
+            pharmacies = data.pharmacies || [];
             updateUI();
             renderList();
         } catch (e) { console.error("Erreur de chargement JSON:", e); }
     }
 
     function updateUI() {
-        const isSun = (new Date().getDay() === 0);
-        const grp = getGroupeDimanche();
-        
-        // Affichage Nuit
-        const nuit = pharmacies.filter(p => p.nuit);
-        if(nuit.length > 0) {
+        const nuit = pharmacies.filter(p => Boolean(p.nuit));
+        if (nuit.length > 0) {
             document.getElementById('nuitCard').style.display = 'block';
             document.getElementById('statusText').innerText = "📍 " + nuit.map(p => p.nom).join(", ");
-            if(config && config.date_nuit) {
+            if (config && config.date_nuit) {
                 document.getElementById('nuitDate').innerText = config.date_nuit;
             }
+        } else {
+            document.getElementById('nuitCard').style.display = 'none';
         }
 
-        // Affichage Dimanche
-        const dim = pharmacies.filter(p => isSun && p.groupe === grp);
-        if(isSun && dim.length > 0) {
+        const dim = pharmacies.filter(p => Boolean(p.dimanche));
+        if (dim.length > 0) {
             document.getElementById('dimancheCard').style.display = 'block';
-            document.getElementById('dimancheBadgeList').innerHTML = dim.map(p => 
+            if (config && config.date_dimanche) {
+                document.getElementById('dimancheDate').innerText = config.date_dimanche;
+            }
+            document.getElementById('dimancheBadgeList').innerHTML = dim.map(p =>
                 `<div class="pharma-badge"><i class="fas fa-check-circle" style="color:var(--accent)"></i> ${p.nom}</div>`
             ).join('');
+        } else {
+            document.getElementById('dimancheCard').style.display = 'none';
         }
     }
 
@@ -223,12 +211,13 @@
         container.innerHTML = "";
 
         const sections = [
-            { title: '🌙 Gardes de Nuit', list: pharmacies.filter(p => p.nuit), color: 'var(--violet-nuit)' },
+            { title: '🌙 Gardes de Nuit', list: pharmacies.filter(p => Boolean(p.nuit)), color: 'var(--violet-nuit)' },
+            { title: '☀️ Gardes du Dimanche', list: pharmacies.filter(p => Boolean(p.dimanche)), color: 'var(--accent)' },
             { title: '🏥 Toutes les Pharmacies', list: pharmacies, color: 'var(--accent)' }
         ];
 
         sections.forEach(s => {
-            if(s.list.length === 0) return;
+            if (s.list.length === 0) return;
             const h = document.createElement('div');
             h.className = 'section-header';
             h.style.color = s.color;
@@ -237,10 +226,10 @@
 
             s.list.forEach(p => {
                 const item = document.createElement('div');
-                item.className = `pharma-item ${p.nuit ? 'nuit-border' : ''}`;
-                
+                const borderClass = p.nuit ? 'nuit-border' : (p.dimanche ? 'dimanche-border' : '');
+                item.className = `pharma-item ${borderClass}`;
                 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.nom + ' ' + p.quartier + ' Keur Massar')}`;
-                
+
                 item.innerHTML = `
                     <div>
                         <div style="font-weight:bold;">${p.nom}</div>
@@ -259,7 +248,7 @@
         document.querySelectorAll('.tab-content, .nav-item').forEach(x => x.classList.remove('active'));
         document.getElementById(id).classList.add('active');
         el.classList.add('active');
-        if(id === 'pharmacies-tab') renderList();
+        if (id === 'pharmacies-tab') renderList();
     }
 
     function handleSearch() {
@@ -275,12 +264,11 @@
     function generateWA(id, txt) {
         const h = new Date().getHours();
         const isSun = (new Date().getDay() === 0);
-        const grp = getGroupeDimanche();
         let html = "";
 
         pharmacies.forEach(p => {
-            const ouvert = (h >= 22 || h < 8) ? p.nuit : (isSun ? p.groupe === grp : true);
-            if(ouvert && p.whatsapp) {
+            const ouvert = (h >= 22 || h < 8) ? Boolean(p.nuit) : (isSun ? Boolean(p.dimanche) : true);
+            if (ouvert && p.whatsapp) {
                 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.nom + ' ' + p.quartier + ' Keur Massar')}`;
                 html += `
                 <div class="broadcast-item">
@@ -299,7 +287,7 @@
     function toggleSearchMenu() { const m = document.getElementById('search-menu'); m.style.display = m.style.display === 'none' ? 'block' : 'none'; }
     function setTheme(t) { document.body.className = t + '-theme'; localStorage.setItem('pharma-theme', t); }
 
-    window.onload = () => { loadData(); setTheme(localStorage.getItem('pharma-theme') || 'dark'); };
+    window.onload = () => { setTheme(localStorage.getItem('pharma-theme') || 'dark'); loadData(); };
 </script>
 </body>
 </html>
