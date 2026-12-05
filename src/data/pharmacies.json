@@ -1,7 +1,7 @@
 {
   "config": {
-    "date_nuit": "Semaine du 28 au 04 décembre 2026",
-    "date_dimanche": "Dimanche 29 novembre 2026"
+    "date_nuit": "Semaine du 05 au 11 décembre 2026",
+    "date_dimanche": "Dimanche 06 décembre 2026"
   },
   "pharmacies": [
     {
@@ -137,7 +137,7 @@
       "lat": 14.77787,
       "lng": -17.31435,
       "partenaire": false,
-      "nuit": false,
+      "nuit": true,
       "dimanche": false
     },
     {
@@ -189,7 +189,7 @@
       "lng": -17.32437,
       "partenaire": false,
       "nuit": false,
-      "dimanche": true
+      "dimanche": false
     },
     {
       "id": 12,
@@ -222,7 +222,7 @@
       "lat": 14.77621,
       "lng": -17.32927,
       "partenaire": false,
-      "nuit": true,
+      "nuit": false,
       "dimanche": true
     },
     {
