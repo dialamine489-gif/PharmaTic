@@ -1,7 +1,7 @@
 {
   "config": {
-    "date_nuit": "Semaine du 05 au 11 décembre 2026",
-    "date_dimanche": "Dimanche 06 décembre 2026"
+    "date_nuit": "Semaine du 12 au 18 décembre 2026",
+    "date_dimanche": "Dimanche 13 décembre 2026"
   },
   "pharmacies": [
     {
@@ -53,7 +53,7 @@
       "lng": -17.3193,
       "partenaire": false,
       "nuit": false,
-      "dimanche": false
+      "dimanche": true
     },
     {
       "id": 4,
@@ -69,8 +69,8 @@
       "lat": 14.76953,
       "lng": -17.31386,
       "partenaire": false,
-      "nuit": false,
-      "dimanche": false
+      "nuit": true,
+      "dimanche": true
     },
     {
       "id": 5,
@@ -87,7 +87,7 @@
       "lng": -17.32162,
       "partenaire": true,
       "nuit": false,
-      "dimanche": true
+      "dimanche": false
     },
     {
       "id": 6,
@@ -104,7 +104,7 @@
       "lng": -17.31194,
       "partenaire": false,
       "nuit": false,
-      "dimanche": true
+      "dimanche": false
     },
     {
       "id": 7,
@@ -137,8 +137,8 @@
       "lat": 14.77787,
       "lng": -17.31435,
       "partenaire": false,
-      "nuit": true,
-      "dimanche": false
+      "nuit": false,
+      "dimanche": true
     },
     {
       "id": 9,
@@ -172,7 +172,7 @@
       "lng": -17.30954,
       "partenaire": false,
       "nuit": false,
-      "dimanche": true
+      "dimanche": false
     },
     {
       "id": 11,
@@ -223,7 +223,7 @@
       "lng": -17.32927,
       "partenaire": false,
       "nuit": false,
-      "dimanche": true
+      "dimanche": false
     },
     {
       "id": 14,
@@ -359,7 +359,7 @@
       "lng": -17.3265,
       "partenaire": false,
       "nuit": false,
-      "dimanche": false
+      "dimanche": true
     },
     {
       "id": 22,
