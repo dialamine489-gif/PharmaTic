@@ -124,4 +124,221 @@
                 <button id="clearSearch" class="clear-btn" onclick="resetSearch()"><i class="fas fa-times-circle"></i></button>
             </div>
             <div id="broadcast-zone" style="display:none; margin-top:15px;">
-                <div id="medLabel" style="color: var(--accent); font-weight: bold;
+                <div id="medLabel" style="color: var(--accent); font-weight: bold; text-align:center; margin-bottom: 10px;"></div>
+                <div id="pharmaciesOuvertesMed"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="pharmacies-tab" class="tab-content">
+        <div id="listContainer"></div>
+    </div>
+
+    <div id="plus-tab" class="tab-content">
+        <div class="section-header">Application</div>
+        <div class="card" style="text-align:center;">
+            <h3>Installer PharmaTic</h3>
+            <button id="installBtn" class="btn-install" onclick="installApp()">INSTALLER</button>
+            <p id="installHint" class="legal-note" style="margin-top:10px; display:none;">Sur iPhone/Safari : appuyez sur Partager puis « Sur l'écran d'accueil ».</p>
+        </div>
+
+        <div class="section-header">Cadre & Assistance</div>
+        <div class="card">
+            <p class="legal-note">
+                <strong>Projet pilote (Keur Massar) :</strong> PharmaTic est un service numérique d'orientation vers les officines et gardes. L'application ne vend ni ne délivre de médicaments en ligne.
+            </p>
+            <p style="font-size:0.9rem; opacity:0.85; margin-top:10px;">Besoin d'aide ? Contactez notre support WhatsApp.</p>
+            <a href="https://wa.me/221776779440" class="btn-assistance" target="_blank">
+                <i class="fab fa-whatsapp"></i> CONTACTEZ-NOUS
+            </a>
+        </div>
+    </div>
+</div>
+
+<nav class="bottom-nav">
+    <div class="nav-item active" onclick="switchTab('recherche', this)"><i class="fas fa-home"></i><span>Accueil</span></div>
+    <div class="nav-item" onclick="switchTab('pharmacies-tab', this)"><i class="fas fa-hospital"></i><span>Pharmacies</span></div>
+    <div class="nav-item" onclick="switchTab('plus-tab', this)"><i class="fas fa-ellipsis-h"></i><span>Plus</span></div>
+</nav>
+
+<script>
+    let pharmacies = [];
+    let config = {};
+    let deferredPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+    });
+
+    async function installApp() {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            await deferredPrompt.userChoice;
+            deferredPrompt = null;
+        } else {
+            document.getElementById('installHint').style.display = 'block';
+        }
+    }
+
+    function getMapsUrl(p) {
+        if (typeof p.lat === 'number' && typeof p.lng === 'number') {
+            return `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
+        }
+        return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((p.nom || '') + ' ' + (p.adresse || p.quartier || '') + ' Keur Massar')}`;
+    }
+
+    async function loadData() {
+        try {
+            const res = await fetch('src/data/pharmacies.json?v=' + Date.now());
+            const data = await res.json();
+            config = data.config || {};
+            pharmacies = data.pharmacies || [];
+            updateUI();
+            renderList();
+        } catch (e) { console.error("Erreur de chargement JSON:", e); }
+    }
+
+    function updateUI() {
+        const nuit = pharmacies.filter(p => Boolean(p.nuit));
+        if (nuit.length > 0) {
+            document.getElementById('nuitCard').style.display = 'block';
+            if (config && config.date_nuit) {
+                document.getElementById('nuitDate').innerText = config.date_nuit;
+            }
+            document.getElementById('nuitList').innerHTML = nuit.map(p => `
+                <div class="nuit-row">
+                    <span style="font-weight: bold; font-size: 1.05rem; color: var(--text);">📍 ${p.nom}</span>
+                    <a class="map-chip" href="${getMapsUrl(p)}" target="_blank" title="Voir sur la carte">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </a>
+                </div>
+            `).join('');
+        } else {
+            document.getElementById('nuitCard').style.display = 'none';
+        }
+
+        const dim = pharmacies.filter(p => Boolean(p.dimanche));
+        if (dim.length > 0) {
+            document.getElementById('dimancheCard').style.display = 'block';
+            if (config && config.date_dimanche) {
+                document.getElementById('dimancheDate').innerText = config.date_dimanche;
+            }
+            document.getElementById('dimancheBadgeList').innerHTML = dim.map(p => `
+                <div class="pharma-badge">
+                    <span class="pharma-badge-label">
+                        <i class="fas fa-check-circle" style="color:var(--accent)"></i>
+                        <span>${p.nom}</span>
+                    </span>
+                    <a class="map-chip" href="${getMapsUrl(p)}" target="_blank" title="Voir sur la carte" style="width:28px;height:28px;border-radius:8px;">
+                        <i class="fas fa-map-marker-alt" style="font-size:0.8rem;"></i>
+                    </a>
+                </div>
+            `).join('');
+        } else {
+            document.getElementById('dimancheCard').style.display = 'none';
+        }
+    }
+
+    function renderList() {
+        const container = document.getElementById('listContainer');
+        if (!container) return;
+        container.innerHTML = "";
+
+        const sections = [
+            { title: '🌙 Gardes de Nuit', list: pharmacies.filter(p => Boolean(p.nuit)), color: 'var(--violet-nuit)' },
+            { title: '☀️ Gardes du Dimanche', list: pharmacies.filter(p => Boolean(p.dimanche)), color: 'var(--accent)' },
+            { title: '🏥 Toutes les Pharmacies', list: pharmacies, color: 'var(--accent)' }
+        ];
+
+        sections.forEach(s => {
+            if (s.list.length === 0) return;
+            const h = document.createElement('div');
+            h.className = 'section-header';
+            h.style.color = s.color;
+            h.innerText = s.title;
+            container.appendChild(h);
+
+            s.list.forEach(p => {
+                const item = document.createElement('div');
+                const borderClass = p.nuit ? 'nuit-border' : (p.dimanche ? 'dimanche-border' : '');
+                item.className = `pharma-item ${borderClass}`;
+                const mapsUrl = getMapsUrl(p);
+                const sousTitre = p.adresse ? `${p.adresse} • ${p.quartier}` : p.quartier;
+
+                item.innerHTML = `
+                    <div>
+                        <div style="font-weight:bold;">${p.nom}</div>
+                        <div style="font-size:0.75rem; opacity:0.65;">${sousTitre}</div>
+                    </div>
+                    <div style="display:flex; gap:18px; align-items:center;">
+                        <a href="tel:${p.telephone}"><i class="fas fa-phone-alt" style="color:var(--accent); font-size:1.1rem;"></i></a>
+                        <a href="${mapsUrl}" target="_blank"><i class="fas fa-map-marker-alt" style="color:var(--primary); font-size:1.1rem;"></i></a>
+                    </div>`;
+                container.appendChild(item);
+            });
+        });
+    }
+
+    function switchTab(id, el) {
+        document.querySelectorAll('.tab-content, .nav-item').forEach(x => x.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        el.classList.add('active');
+        if (id === 'pharmacies-tab') renderList();
+    }
+
+    function handleSearch() {
+        const val = document.getElementById('searchInput').value;
+        document.getElementById('clearSearch').style.display = val.length > 0 ? "block" : "none";
+        if (val.length > 2) {
+            document.getElementById('broadcast-zone').style.display = 'block';
+            document.getElementById('medLabel').innerText = "📦 " + val;
+            generateWA('pharmaciesOuvertesMed', `Bonjour, auriez-vous : *${val}* ?`);
+        } else { document.getElementById('broadcast-zone').style.display = 'none'; }
+    }
+
+    function generateWA(id, txt) {
+        const h = new Date().getHours();
+        const isSun = (new Date().getDay() === 0);
+        let html = "";
+
+        pharmacies.forEach(p => {
+            const ouvert = (h >= 22 || h < 8) ? Boolean(p.nuit) : (isSun ? Boolean(p.dimanche) : true);
+            if (ouvert && p.whatsapp) {
+                const mapsUrl = getMapsUrl(p);
+                html += `
+                <div class="broadcast-item">
+                    <span>${p.nom}</span>
+                    <div style="display:flex; gap:15px; align-items:center;">
+                        <a href="https://wa.me/${p.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(txt)}" target="_blank"><i class="fab fa-whatsapp" style="color:var(--whatsapp); font-size:1.4rem;"></i></a>
+                        <a href="${mapsUrl}" target="_blank"><i class="fas fa-location-arrow" style="color:var(--primary); font-size:1.2rem;"></i></a>
+                    </div>
+                </div>`;
+            }
+        });
+        document.getElementById(id).innerHTML = html;
+    }
+
+    function resetSearch() { document.getElementById('searchInput').value = ""; handleSearch(); }
+    function toggleSearchMenu() { const m = document.getElementById('search-menu'); m.style.display = m.style.display === 'none' ? 'block' : 'none'; }
+    function setTheme(t) { document.body.className = t + '-theme'; localStorage.setItem('pharma-theme', t); }
+
+    window.onload = () => { setTheme(localStorage.getItem('pharma-theme') || 'dark'); loadData(); };
+    if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').then((reg) => {
+      reg.update();
+    });
+
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (refreshing) return;
+      refreshing = true;
+      window.location.reload();
+    });
+  });
+}
+
+</script>
+</body>
+</html>
