@@ -1,9 +1,10 @@
-const CACHE_NAME = 'pharmatic-v1.72';
+const CACHE_NAME = 'pharmatic-v1.73';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon.jpeg',
+  './pharmatic-ecole-server.js',
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css'
 ];
 
